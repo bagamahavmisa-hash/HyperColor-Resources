@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.makoaddarli.hypercolor" platformBuildVersionCode="35" platformBuildVersionName="15">
+    <permission android:name="com.makoaddarli.hypercolor.permission.CONTROL" android:protectionLevel="signature"/>
+    <uses-permission android:name="com.makoaddarli.hypercolor.permission.CONTROL"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <queries>
+        <package android:name="com.telon.fx"/>
+        <package android:name="com.kashiplus.tweaks"/>
+        <package android:name="com.miui.home"/>
+        <package android:name="com.mi.android.globallauncher"/>
+        <package android:name="com.android.systemui"/>
+        <package android:name="miui.systemui.plugin"/>
+        <package android:name="com.miui.screenshot"/>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+    </queries>
+    <application android:allowBackup="false" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+        <provider android:authorities="com.makoaddarli.hypercolor.prefs" android:exported="true" android:name="com.makoaddarli.hypercolor.PrefsProvider"/>
+        <activity android:enableOnBackInvokedCallback="true" android:exported="true" android:name="com.makoaddarli.hypercolor.SettingsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES"/>
+            </intent-filter>
+        </activity>
+        <activity-alias android:exported="false" android:name="com.makoaddarli.hypercolor.ShortcutActivity" android:targetActivity="com.makoaddarli.hypercolor.SettingsActivity"/>
+        <service android:exported="true" android:icon="@drawable/ic_tile" android:label="HyperColor" android:name="com.makoaddarli.hypercolor.PauseTile" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE"/>
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true"/>
+        </service>
+        <meta-data android:name="xposedmodule" android:value="true"/>
+        <meta-data android:name="xposeddescription" android:value="@string/xposed_description"/>
+        <meta-data android:name="xposedminversion" android:value="93"/>
+        <meta-data android:name="xposedscope" android:resource="@array/xposed_scope"/>
+    </application>
+</manifest>

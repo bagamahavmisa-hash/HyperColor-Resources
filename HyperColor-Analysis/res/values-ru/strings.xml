@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">HyperColor: эффект джинна при открытии и закрытии приложений, занавес между экранами, изгиб недавних, пружинящие папки и жидкое стекло в центре управления для HyperOS.</string>
+</resources>
